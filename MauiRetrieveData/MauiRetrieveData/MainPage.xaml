@@ -1,0 +1,117 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiRetrieveData.MainPage"
+             xmlns:models="clr-namespace:MauiRetrieveData.Model">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+
+            <Label
+                Text="Samantha - Item Storage"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1" />
+
+            <Label
+                Text="Please provide the following information:"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1" />
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Label
+                    Text="Item ID:"
+                    Style="{StaticResource Headline}"
+                    SemanticProperties.HeadingLevel="Level2"
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    VerticalTextAlignment="Center" />
+
+                <Entry
+                    Placeholder="Enter the Item ID"
+                    x:Name="txtItemId"
+                    Grid.Column="1"
+                    Grid.Row="0" />
+
+                <Label
+                    Text="Item Name:"
+                    Style="{StaticResource Headline}"
+                    SemanticProperties.HeadingLevel="Level2"
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    VerticalTextAlignment="Center" />
+
+                <Entry
+                    Placeholder="Enter the Item Name"
+                    x:Name="txtItemName"
+                    Grid.Column="1"
+                    Grid.Row="1" />
+
+                <Label
+                    Text="Item Description:"
+                    Style="{StaticResource Headline}"
+                    SemanticProperties.HeadingLevel="Level2"
+                    Grid.Row="2"
+                    Grid.Column="0"
+                    VerticalTextAlignment="Center" />
+
+                <Entry
+                    Placeholder="Enter the Item Description"
+                    x:Name="txtItemDesc"
+                    Grid.Column="1"
+                    Grid.Row="2" />
+            </Grid>
+
+            <Button
+                Text="Save Item"
+                x:Name="btnSave"
+                Clicked="OnSaveClicked"
+                HorizontalOptions="Center" />
+
+            <CollectionView
+                VerticalOptions="Fill"
+                ItemsSource="{Binding Items}"
+                SelectionMode="Single">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Item">
+                        <Grid
+                            Padding="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <Label
+                                Text="{Binding ItemID}"
+                                VerticalTextAlignment="Center"
+                                Grid.Column="0" />
+
+                            <Label
+                                Text="{Binding Name}"
+                                VerticalTextAlignment="Center"
+                                Grid.Column="1" />
+
+                            <Label
+                                Text="{Binding Description}"
+                                VerticalTextAlignment="Center"
+                                Grid.Column="2" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
